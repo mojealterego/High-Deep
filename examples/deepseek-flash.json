@@ -1,0 +1,12 @@
+[
+  {
+    "name": "deepseek-flash-official",
+    "hardware": "remote",
+    "capabilities": ["chat", "code", "math", "reasoning", "vision"],
+    "endpoint": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "max_tokens": 32768,
+    "priority": 0,
+    "token_env": "DEEPSEEK_API_KEY"
+  }
+]

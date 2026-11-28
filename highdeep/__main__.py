@@ -3,6 +3,8 @@ from pathlib import Path
 from .core import Backend, Registry, Request, Router, HttpAdapter, RouteError
 from .jobs import JobStore, Conflict
 from .worker import Worker
+from .vision import ImageInput, VisionRequest, VisionAdapter
+from urllib.parse import urlsplit
 from .adaptive import AdaptiveExecutor
 from .workflows import WorkflowEngine
 from .memory import MemoryFabric
@@ -91,10 +93,25 @@ def main():
     replay=subs.add_parser('evolve-collect')
     replay.add_argument('--config',type=Path,required=True)
     replay.add_argument('--tasks',type=Path,required=True)
+    vision=subs.add_parser('vision')
+    vision.add_argument('--config',type=Path,required=True)
+    vision.add_argument('--image',type=Path,action='append',required=True)
+    vision.add_argument('--max-tokens',type=int,default=256)
+    vision.add_argument('--allow-remote',action='store_true')
+    vision.add_argument('prompt')
     args=p.parse_args()
     try:
         if args.command=='inventory':
             print(json.dumps(Registry.load(args.file).rows,indent=2))
+        elif args.command=='vision':
+            if not 1<=len(args.image)<=4:
+                raise ValueError('Expected 1–4 images')
+            request=VisionRequest(args.prompt,args.max_tokens,tuple(ImageInput.from_file(p) for p in args.image))
+            backends=load_router(args.config).backends
+            if not args.allow_remote:
+                backends=[b for b in backends if urlsplit(b.endpoint).hostname in ('127.0.0.1','::1')]
+            backend=Router(backends).choose(request)
+            print(VisionAdapter(HttpAdapter(),allow_remote=args.allow_remote).execute(backend,request))
         elif args.command=='run':
             prompt=args.prompt
             memory_args=(args.memory_db,args.memory_tenant,args.memory_query)

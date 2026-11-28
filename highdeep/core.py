@@ -80,6 +80,8 @@ class HttpAdapter:
             raise RouteError('Backend capability or budget mismatch')
         if request.capability not in ('chat','code','math','reasoning'):
             raise RouteError('Text adapter does not support this modality')
+        return self._complete(backend, request.prompt, request.max_tokens)
+    def _complete(self, backend, content, max_tokens):
         p = urlsplit(backend.endpoint)
         transport = http.client.HTTPSConnection if p.scheme == 'https' else http.client.HTTPConnection
         headers = {'Content-Type':'application/json','Accept':'application/json'}
@@ -88,7 +90,7 @@ class HttpAdapter:
             if not token:
                 raise RouteError('Backend credential unavailable')
             headers['Authorization'] = 'Bearer '+token
-        payload = json.dumps({'model':backend.model,'messages':[{'role':'user','content':request.prompt}],'max_tokens':request.max_tokens,'stream':False}).encode()
+        payload = json.dumps({'model':backend.model,'messages':[{'role':'user','content':content}],'max_tokens':max_tokens,'stream':False}).encode()
         conn = transport(p.hostname, p.port, timeout=self.timeout)
         try:
             conn.request('POST','/v1/chat/completions',body=payload,headers=headers)

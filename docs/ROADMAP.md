@@ -42,3 +42,12 @@ authenticated provider policy and real model performance benchmarks remain OPEN.
 Validation: 69 local tests pass (44 baseline + 25 new). Includes subprocess CLI,
 SQLite persistence and real local HTTP protocol fixtures. No real accelerator
 or model-quality benchmark was run. Native upstream suites remain separate.
+
+## v0.7 initial vision integration
+- Image-to-text adapter with bounded local JPEG/PNG payloads, loopback-only
+  default, explicit remote opt-in, shared HTTP transport and CLI implemented.
+- Official V4.1-Flash-1017 API profile (deepseek-flash) added as optional,
+  credential-free configuration example. No paid API invocation performed.
+- Local protocol tests cover image encoding and routing; upstream model
+  quality, provider compatibility, OCR/generation and durable multimodal
+  artifact storage remain OPEN.

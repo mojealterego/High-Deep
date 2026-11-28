@@ -140,3 +140,34 @@ The replay gate is a controlled configuration optimization, not autonomous
 source mutation, neural training, DGM or general recursive self-improvement.
 Production promotion requires representative, independently controlled cases
 and real model benchmarks; the integration tests use local HTTP fixtures.
+
+## Native image-to-text protocol
+
+Vision accepts one to four local PNG/JPEG files, up to 4 MiB each and
+8 MiB combined. It checks file size and format signatures (not full image
+decoding) and sends inline base64 image data to a configured vision backend.
+No external image URL is fetched. Non-loopback destinations are excluded
+by default; use explicit opt-in only for an authorized provider and image.
+The command is synchronous and does not add images to the durable text queue.
+
+```sh
+python3 -m highdeep vision --config backends.json --image photo.png "Describe the photograph"
+```
+
+For the official DeepSeek API, configure the credential environment variable
+DEEPSEEK_API_KEY and use examples/deepseek-flash.json. The remote request
+requires --allow-remote and may incur provider charges. No API key is committed.
+The example imposes its own 32,768 output-token limit, not the model maximum.
+
+Primary references (verified 2026-11-28):
+- https://api-docs.deepseek.com/news/news261017/
+- https://api-docs.deepseek.com/quick_start/pricing/
+- https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
+
+The published benchmarks are upstream measurements, not HIGH-DEEP results.
+DeepSeek's self-feedback RL is a training technique; this project does not
+reproduce that training. The existing evidence-gated policy engine is a
+different runtime optimization. The API profile is for the official model,
+not a third-party product labeled uncensored. Live model access, image
+understanding quality, OCR specialization, image generation, tool protocol
+and native accelerator integration require separate validation.
