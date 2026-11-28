@@ -1,6 +1,7 @@
 import argparse, json, sys, time
 from pathlib import Path
 from .catalog import Catalog
+from .native import NativeCodec, NativeAdapter, Binding, ResourceBudget, load_footprint, MODEL, REVISION
 from .core import Backend, Registry, Request, Router, HttpAdapter, RouteError
 from .jobs import JobStore, Conflict
 from .worker import Worker
@@ -106,9 +107,50 @@ def main():
     catalog.add_argument('--kind',choices=['github','models','datasets','spaces'])
     catalog.add_argument('--query')
     catalog.add_argument('--resolve')
+    for name in ('native-run','native-work'):
+        cmd=subs.add_parser(name)
+        cmd.add_argument('--config',type=Path,required=True)
+        cmd.add_argument('--backend',required=True)
+        cmd.add_argument('--github',type=Path,default=Path('inventory.json'))
+        cmd.add_argument('--hub',type=Path,default=Path('hf-inventory.json'))
+        cmd.add_argument('--source',type=Path,default=Path('vendor/hf/DeepSeek-V4.1-Flash-1017'))
+        if name=='native-run':
+            cmd.add_argument('--capability',choices=['chat','code','math','reasoning'],default='chat')
+            cmd.add_argument('--max-tokens',type=int,default=256)
+            cmd.add_argument('prompt')
+        else:
+            cmd.add_argument('--db',type=Path,required=True)
+            cmd.add_argument('--tenant',required=True)
+            cmd.add_argument('--worker',required=True)
+    plan=subs.add_parser('model-plan')
+    plan.add_argument('--github',type=Path,default=Path('inventory.json'))
+    plan.add_argument('--hub',type=Path,default=Path('hf-inventory.json'))
+    plan.add_argument('--footprints',type=Path,default=Path('model-footprints.json'))
+    plan.add_argument('--total-bytes',type=int,required=True)
+    plan.add_argument('--reserved-bytes',type=int,default=0)
+    plan.add_argument('--overhead-bytes',type=int,default=0)
+    plan.add_argument('model_id')
     args=p.parse_args()
     try:
-        if args.command=='catalog':
+        if args.command=='model-plan':
+            catalog=Catalog.load(args.github,args.hub)
+            row=load_footprint(args.footprints,catalog,args.model_id)
+            budget=ResourceBudget(args.total_bytes,args.reserved_bytes,args.overhead_bytes)
+            print(json.dumps({'model_id':row['model_id'],'revision':row['revision'],
+                'safetensors_bytes':row['total_bytes'],'available_bytes':budget.total-budget.reserved-budget.overhead,
+                'fits_byte_budget':budget.fits(row['total_bytes']),
+                'runtime_memory_verified':False},indent=2))
+        elif args.command in ('native-run','native-work'):
+            catalog=Catalog.load(args.github,args.hub)
+            backend=next((b for b in load_router(args.config).backends if b.name==args.backend),None)
+            if backend is None: raise ValueError('Unknown native backend')
+            adapter=NativeAdapter(Binding.create(catalog,backend,MODEL,REVISION),NativeCodec(args.source))
+            if args.command=='native-run':
+                print(adapter.execute(backend,Request(args.capability,args.prompt,args.max_tokens)))
+            else:
+                job=Worker(JobStore(args.db),Router([backend]),adapter).run_once(args.tenant,args.worker)
+                print(json.dumps({'job':job}))
+        elif args.command=='catalog':
             c=Catalog.load(args.github,args.hub)
             if args.resolve:
                 if not args.kind: raise ValueError('Resolve requires --kind')

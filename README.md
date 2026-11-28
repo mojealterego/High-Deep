@@ -195,3 +195,42 @@ plane; its native dependencies and weights must be installed and audited separat
 The catalog is not a claim of native interoperability or full local replication.
 ModelScope mirrors, private repositories, LFS weights and dataset contents are
 outside this import.
+
+## Native V4.1 text codec and resource planning
+
+The official vendored V4.1 Flash 1017 encoder is now invoked by the
+control plane. Its exact source bytes are SHA-256 checked before loading.
+NativeCodec accepts plain user text, blocks reserved protocol markers,
+and parses complete EOS-terminated responses. Tool calls are rejected,
+not automatically executed.
+
+The native adapter requires a trusted loopback runtime already serving the
+pinned V4.1 Flash 1017 model via POST /v1/completions. The runtime must
+accept preformatted prompts without applying a second chat template,
+preserve the EOS marker in returned text and report finish_reason=stop.
+The model/revision binding checks catalog metadata; it does not attest
+the model actually loaded by the server. No native model is downloaded,
+launched or trained automatically.
+
+Use a configured backend name with capabilities chat/code/math/reasoning:
+
+```sh
+python3 -m highdeep native-run --config backends.json --backend local-flash "Explain MoE"
+python3 -m highdeep native-work --config backends.json --backend local-flash --db jobs.db --tenant native --worker native-1
+```
+
+Use a dedicated tenant queue for native jobs. This adapter is opt-in and
+does not replace the existing chat-completions or vision adapters.
+
+The model-footprints manifest records the actual safetensors file sizes
+reported by the Hugging Face tree API at the pinned revisions. The
+following command compares the file payload to a user-specified byte budget:
+
+```sh
+python3 -m highdeep model-plan --total-bytes 12884901888 --reserved-bytes 1073741824 deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+```
+
+This is a storage/payload comparison, NOT a proof of runtime RAM/VRAM
+fit. KV cache, activations, allocator overhead, quantization, offloading
+and platform support must be measured separately. No model weights or
+paid inference requests were downloaded or invoked.

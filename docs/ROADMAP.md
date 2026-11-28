@@ -58,3 +58,15 @@ Hugging Face inventory: 106 models, 2 datasets, 5 Spaces; 113 optional pinned
 Gitlinks. Selected V4.1 Flash 1017 reference code copied verbatim with its MIT
 license and verified blob hashes. Other Hub entries are pinned references only;
 weights, datasets, native runtimes and full license review remain OPEN.
+
+## Native codec and admission integration
+- Verified official V4.1 Flash 1017 text encoder/decoder used at runtime;
+  pinned revision and immutable encoder SHA-256, explicit loopback raw
+  completion adapter and durable worker integration.
+- Pinned safetensors payload inventories for V4.1 Flash 1017 and R1
+  Distill Qwen 1.5B; deterministic byte-budget planner.
+- 93 core tests passed, including actual local HTTP protocol fixtures
+  and vendor encoder execution. Full upstream pytest suite not run
+  (pytest unavailable). Native GPU inference, actual loaded model identity
+  attestation, runtime memory measurements and multi-backend native
+  dispatch remain OPEN.

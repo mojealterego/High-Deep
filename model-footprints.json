@@ -1,0 +1,214 @@
+[
+  {
+    "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+    "format": "safetensors",
+    "files": [
+      {
+        "path": "model-00001-of-00048.safetensors",
+        "bytes": 970533624
+      },
+      {
+        "path": "model-00002-of-00048.safetensors",
+        "bytes": 1323858272
+      },
+      {
+        "path": "model-00003-of-00048.safetensors",
+        "bytes": 7389759032
+      },
+      {
+        "path": "model-00004-of-00048.safetensors",
+        "bytes": 7389759032
+      },
+      {
+        "path": "model-00005-of-00048.safetensors",
+        "bytes": 7405953784
+      },
+      {
+        "path": "model-00006-of-00048.safetensors",
+        "bytes": 7389759032
+      },
+      {
+        "path": "model-00007-of-00048.safetensors",
+        "bytes": 7389759032
+      },
+      {
+        "path": "model-00008-of-00048.safetensors",
+        "bytes": 7389759032
+      },
+      {
+        "path": "model-00009-of-00048.safetensors",
+        "bytes": 7389759032
+      },
+      {
+        "path": "model-00010-of-00048.safetensors",
+        "bytes": 7389759032
+      },
+      {
+        "path": "model-00011-of-00048.safetensors",
+        "bytes": 7405953784
+      },
+      {
+        "path": "model-00012-of-00048.safetensors",
+        "bytes": 7389759032
+      },
+      {
+        "path": "model-00013-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00014-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00015-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00016-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00017-of-00048.safetensors",
+        "bytes": 7405956128
+      },
+      {
+        "path": "model-00018-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00019-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00020-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00021-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00022-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00023-of-00048.safetensors",
+        "bytes": 7400713088
+      },
+      {
+        "path": "model-00024-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00025-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00026-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00027-of-00048.safetensors",
+        "bytes": 7395337384
+      },
+      {
+        "path": "model-00028-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00029-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00030-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00031-of-00048.safetensors",
+        "bytes": 7395337384
+      },
+      {
+        "path": "model-00032-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00033-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00034-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00035-of-00048.safetensors",
+        "bytes": 7395337384
+      },
+      {
+        "path": "model-00036-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00037-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00038-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00039-of-00048.safetensors",
+        "bytes": 7395337384
+      },
+      {
+        "path": "model-00040-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00041-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00042-of-00048.safetensors",
+        "bytes": 7389761368
+      },
+      {
+        "path": "model-00043-of-00048.safetensors",
+        "bytes": 1323837624
+      },
+      {
+        "path": "model-00044-of-00048.safetensors",
+        "bytes": 2652728736
+      },
+      {
+        "path": "model-00045-of-00048.safetensors",
+        "bytes": 2573998176
+      },
+      {
+        "path": "model-00046-of-00048.safetensors",
+        "bytes": 2706402896
+      },
+      {
+        "path": "model-00047-of-00048.safetensors",
+        "bytes": 101535150936
+      },
+      {
+        "path": "model-00048-of-00048.safetensors",
+        "bytes": 101537926640
+      }
+    ],
+    "total_bytes": 510296708312
+  },
+  {
+    "model_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "revision": "ad9f0ae0864d7fbcd1cd905e3c6c5b069cc8b562",
+    "format": "safetensors",
+    "files": [
+      {
+        "path": "model.safetensors",
+        "bytes": 3554214621
+      }
+    ],
+    "total_bytes": 3554214621
+  }
+]
