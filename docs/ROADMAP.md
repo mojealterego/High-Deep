@@ -51,3 +51,10 @@ or model-quality benchmark was run. Native upstream suites remain separate.
 - Local protocol tests cover image encoding and routing; upstream model
   quality, provider compatibility, OCR/generation and durable multimodal
   artifact storage remain OPEN.
+
+## Unified official source inventory
+Public GitHub re-audit: 47/47 already present, no missing entries.
+Hugging Face inventory: 106 models, 2 datasets, 5 Spaces; 113 optional pinned
+Gitlinks. Selected V4.1 Flash 1017 reference code copied verbatim with its MIT
+license and verified blob hashes. Other Hub entries are pinned references only;
+weights, datasets, native runtimes and full license review remain OPEN.

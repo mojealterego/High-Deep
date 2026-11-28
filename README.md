@@ -171,3 +171,27 @@ different runtime optimization. The API profile is for the official model,
 not a third-party product labeled uncensored. Live model access, image
 understanding quality, OCR specialization, image generation, tool protocol
 and native accelerator integration require separate validation.
+
+## Unified official DeepSeek source catalog
+
+The frozen public inventory contains 47 GitHub repositories, 106 Hugging Face
+models, two datasets and five Spaces. These are separate repository identities
+even when a model and code project share a name. All references are pinned.
+Hugging Face submodules use update=none to prevent accidental bulk weight
+downloads; use an explicitly selected submodule path and GIT_LFS_SKIP_SMUDGE=1
+with git submodule update --init --checkout if its license and size are suitable.
+Non-LFS files may still be large. Do not execute upstream remote code without review.
+
+```sh
+python3 -m highdeep catalog
+python3 -m highdeep catalog --kind models --query Flash
+python3 -m highdeep catalog --kind models --resolve deepseek-ai/DeepSeek-V4.1-Flash-1017
+```
+
+Selected MIT-licensed Flash 1017 reference code is vendored under
+vendor/hf/DeepSeek-V4.1-Flash-1017 with its original LICENSE, immutable revision
+and individual Git/SHA-256 hashes. It is not imported or executed by the control
+plane; its native dependencies and weights must be installed and audited separately.
+The catalog is not a claim of native interoperability or full local replication.
+ModelScope mirrors, private repositories, LFS weights and dataset contents are
+outside this import.

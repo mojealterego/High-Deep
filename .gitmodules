@@ -139,3 +139,455 @@
 [submodule "upstream/accelerators/TileKernels"]
 	path = upstream/accelerators/TileKernels
 	url = https://github.com/deepseek-ai/TileKernels.git
+[submodule "upstream/huggingface/datasets/DeepSeek-Prover-V1"]
+	path = upstream/huggingface/datasets/DeepSeek-Prover-V1
+	url = https://huggingface.co/datasets/deepseek-ai/DeepSeek-Prover-V1
+	update = none
+[submodule "upstream/huggingface/datasets/DeepSeek-ProverBench"]
+	path = upstream/huggingface/datasets/DeepSeek-ProverBench
+	url = https://huggingface.co/datasets/deepseek-ai/DeepSeek-ProverBench
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Coder-V2-Base"]
+	path = upstream/huggingface/models/DeepSeek-Coder-V2-Base
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Base
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Coder-V2-Instruct"]
+	path = upstream/huggingface/models/DeepSeek-Coder-V2-Instruct
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Coder-V2-Instruct-0724"]
+	path = upstream/huggingface/models/DeepSeek-Coder-V2-Instruct-0724
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Instruct-0724
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Coder-V2-Lite-Base"]
+	path = upstream/huggingface/models/DeepSeek-Coder-V2-Lite-Base
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Base
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Coder-V2-Lite-Instruct"]
+	path = upstream/huggingface/models/DeepSeek-Coder-V2-Lite-Instruct
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Math-V2"]
+	path = upstream/huggingface/models/DeepSeek-Math-V2
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Math-V2
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-OCR"]
+	path = upstream/huggingface/models/DeepSeek-OCR
+	url = https://huggingface.co/deepseek-ai/DeepSeek-OCR
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-OCR-2"]
+	path = upstream/huggingface/models/DeepSeek-OCR-2
+	url = https://huggingface.co/deepseek-ai/DeepSeek-OCR-2
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Prover-V1"]
+	path = upstream/huggingface/models/DeepSeek-Prover-V1
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Prover-V1.5-Base"]
+	path = upstream/huggingface/models/DeepSeek-Prover-V1.5-Base
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-Base
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Prover-V1.5-RL"]
+	path = upstream/huggingface/models/DeepSeek-Prover-V1.5-RL
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-RL
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Prover-V1.5-SFT"]
+	path = upstream/huggingface/models/DeepSeek-Prover-V1.5-SFT
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Prover-V1.5-SFT
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Prover-V2-671B"]
+	path = upstream/huggingface/models/DeepSeek-Prover-V2-671B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-671B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-Prover-V2-7B"]
+	path = upstream/huggingface/models/DeepSeek-Prover-V2-7B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-Prover-V2-7B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1"]
+	path = upstream/huggingface/models/DeepSeek-R1
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-0528"]
+	path = upstream/huggingface/models/DeepSeek-R1-0528
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-0528
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-0528-Qwen3-8B"]
+	path = upstream/huggingface/models/DeepSeek-R1-0528-Qwen3-8B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-Distill-Llama-70B"]
+	path = upstream/huggingface/models/DeepSeek-R1-Distill-Llama-70B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-Distill-Llama-8B"]
+	path = upstream/huggingface/models/DeepSeek-R1-Distill-Llama-8B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-Distill-Qwen-1.5B"]
+	path = upstream/huggingface/models/DeepSeek-R1-Distill-Qwen-1.5B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-Distill-Qwen-14B"]
+	path = upstream/huggingface/models/DeepSeek-R1-Distill-Qwen-14B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-Distill-Qwen-32B"]
+	path = upstream/huggingface/models/DeepSeek-R1-Distill-Qwen-32B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-Distill-Qwen-7B"]
+	path = upstream/huggingface/models/DeepSeek-R1-Distill-Qwen-7B
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-R1-Zero"]
+	path = upstream/huggingface/models/DeepSeek-R1-Zero
+	url = https://huggingface.co/deepseek-ai/DeepSeek-R1-Zero
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V2"]
+	path = upstream/huggingface/models/DeepSeek-V2
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V2
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V2-Chat"]
+	path = upstream/huggingface/models/DeepSeek-V2-Chat
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V2-Chat-0628"]
+	path = upstream/huggingface/models/DeepSeek-V2-Chat-0628
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V2-Chat-0628
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V2-Lite"]
+	path = upstream/huggingface/models/DeepSeek-V2-Lite
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V2-Lite-Chat"]
+	path = upstream/huggingface/models/DeepSeek-V2-Lite-Chat
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite-Chat
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V2.5"]
+	path = upstream/huggingface/models/DeepSeek-V2.5
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V2.5
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V2.5-1210"]
+	path = upstream/huggingface/models/DeepSeek-V2.5-1210
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V2.5-1210
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3"]
+	path = upstream/huggingface/models/DeepSeek-V3
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3-0324"]
+	path = upstream/huggingface/models/DeepSeek-V3-0324
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3-0324
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3-Base"]
+	path = upstream/huggingface/models/DeepSeek-V3-Base
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3-Base
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3.1"]
+	path = upstream/huggingface/models/DeepSeek-V3.1
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3.1
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3.1-Base"]
+	path = upstream/huggingface/models/DeepSeek-V3.1-Base
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Base
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3.1-Terminus"]
+	path = upstream/huggingface/models/DeepSeek-V3.1-Terminus
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3.1-Terminus
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3.2"]
+	path = upstream/huggingface/models/DeepSeek-V3.2
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3.2
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3.2-Exp"]
+	path = upstream/huggingface/models/DeepSeek-V3.2-Exp
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3.2-Exp-Base"]
+	path = upstream/huggingface/models/DeepSeek-V3.2-Exp-Base
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Exp-Base
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V3.2-Speciale"]
+	path = upstream/huggingface/models/DeepSeek-V3.2-Speciale
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V3.2-Speciale
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Flash"]
+	path = upstream/huggingface/models/DeepSeek-V4-Flash
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Flash-0731"]
+	path = upstream/huggingface/models/DeepSeek-V4-Flash-0731
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Flash-Base"]
+	path = upstream/huggingface/models/DeepSeek-V4-Flash-Base
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Base
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Flash-DSpark"]
+	path = upstream/huggingface/models/DeepSeek-V4-Flash-DSpark
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-DSpark
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Flash-Vision-Exp"]
+	path = upstream/huggingface/models/DeepSeek-V4-Flash-Vision-Exp
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Pro"]
+	path = upstream/huggingface/models/DeepSeek-V4-Pro
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Pro-0813"]
+	path = upstream/huggingface/models/DeepSeek-V4-Pro-0813
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Pro-Base"]
+	path = upstream/huggingface/models/DeepSeek-V4-Pro-Base
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-Base
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4-Pro-DSpark"]
+	path = upstream/huggingface/models/DeepSeek-V4-Pro-DSpark
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-DSpark
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4.1-Flash"]
+	path = upstream/huggingface/models/DeepSeek-V4.1-Flash
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
+	update = none
+[submodule "upstream/huggingface/models/DeepSeek-V4.1-Flash-1017"]
+	path = upstream/huggingface/models/DeepSeek-V4.1-Flash-1017
+	url = https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
+	update = none
+[submodule "upstream/huggingface/models/ESFT-gate-code-lite"]
+	path = upstream/huggingface/models/ESFT-gate-code-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-gate-code-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-gate-intent-lite"]
+	path = upstream/huggingface/models/ESFT-gate-intent-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-gate-intent-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-gate-law-lite"]
+	path = upstream/huggingface/models/ESFT-gate-law-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-gate-law-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-gate-math-lite"]
+	path = upstream/huggingface/models/ESFT-gate-math-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-gate-math-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-gate-summary-lite"]
+	path = upstream/huggingface/models/ESFT-gate-summary-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-gate-summary-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-gate-translation-lite"]
+	path = upstream/huggingface/models/ESFT-gate-translation-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-gate-translation-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-token-code-lite"]
+	path = upstream/huggingface/models/ESFT-token-code-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-token-code-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-token-intent-lite"]
+	path = upstream/huggingface/models/ESFT-token-intent-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-token-intent-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-token-law-lite"]
+	path = upstream/huggingface/models/ESFT-token-law-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-token-law-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-token-math-lite"]
+	path = upstream/huggingface/models/ESFT-token-math-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-token-math-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-token-summary-lite"]
+	path = upstream/huggingface/models/ESFT-token-summary-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-token-summary-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-token-translation-lite"]
+	path = upstream/huggingface/models/ESFT-token-translation-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-token-translation-lite
+	update = none
+[submodule "upstream/huggingface/models/ESFT-vanilla-lite"]
+	path = upstream/huggingface/models/ESFT-vanilla-lite
+	url = https://huggingface.co/deepseek-ai/ESFT-vanilla-lite
+	update = none
+[submodule "upstream/huggingface/models/Janus-1.3B"]
+	path = upstream/huggingface/models/Janus-1.3B
+	url = https://huggingface.co/deepseek-ai/Janus-1.3B
+	update = none
+[submodule "upstream/huggingface/models/Janus-Pro-1B"]
+	path = upstream/huggingface/models/Janus-Pro-1B
+	url = https://huggingface.co/deepseek-ai/Janus-Pro-1B
+	update = none
+[submodule "upstream/huggingface/models/Janus-Pro-7B"]
+	path = upstream/huggingface/models/Janus-Pro-7B
+	url = https://huggingface.co/deepseek-ai/Janus-Pro-7B
+	update = none
+[submodule "upstream/huggingface/models/JanusFlow-1.3B"]
+	path = upstream/huggingface/models/JanusFlow-1.3B
+	url = https://huggingface.co/deepseek-ai/JanusFlow-1.3B
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-1.3b-base"]
+	path = upstream/huggingface/models/deepseek-coder-1.3b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-1.3b-instruct"]
+	path = upstream/huggingface/models/deepseek-coder-1.3b-instruct
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-1.3b-instruct
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-33b-base"]
+	path = upstream/huggingface/models/deepseek-coder-33b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-33b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-33b-instruct"]
+	path = upstream/huggingface/models/deepseek-coder-33b-instruct
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-33b-instruct
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-5.7bmqa-base"]
+	path = upstream/huggingface/models/deepseek-coder-5.7bmqa-base
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-5.7bmqa-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-6.7b-base"]
+	path = upstream/huggingface/models/deepseek-coder-6.7b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-6.7b-instruct"]
+	path = upstream/huggingface/models/deepseek-coder-6.7b-instruct
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-7b-base-v1.5"]
+	path = upstream/huggingface/models/deepseek-coder-7b-base-v1.5
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-7b-base-v1.5
+	update = none
+[submodule "upstream/huggingface/models/deepseek-coder-7b-instruct-v1.5"]
+	path = upstream/huggingface/models/deepseek-coder-7b-instruct-v1.5
+	url = https://huggingface.co/deepseek-ai/deepseek-coder-7b-instruct-v1.5
+	update = none
+[submodule "upstream/huggingface/models/deepseek-llm-67b-base"]
+	path = upstream/huggingface/models/deepseek-llm-67b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-llm-67b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-llm-67b-chat"]
+	path = upstream/huggingface/models/deepseek-llm-67b-chat
+	url = https://huggingface.co/deepseek-ai/deepseek-llm-67b-chat
+	update = none
+[submodule "upstream/huggingface/models/deepseek-llm-7b-base"]
+	path = upstream/huggingface/models/deepseek-llm-7b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-llm-7b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-llm-7b-chat"]
+	path = upstream/huggingface/models/deepseek-llm-7b-chat
+	url = https://huggingface.co/deepseek-ai/deepseek-llm-7b-chat
+	update = none
+[submodule "upstream/huggingface/models/deepseek-math-7b-base"]
+	path = upstream/huggingface/models/deepseek-math-7b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-math-7b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-math-7b-instruct"]
+	path = upstream/huggingface/models/deepseek-math-7b-instruct
+	url = https://huggingface.co/deepseek-ai/deepseek-math-7b-instruct
+	update = none
+[submodule "upstream/huggingface/models/deepseek-math-7b-rl"]
+	path = upstream/huggingface/models/deepseek-math-7b-rl
+	url = https://huggingface.co/deepseek-ai/deepseek-math-7b-rl
+	update = none
+[submodule "upstream/huggingface/models/deepseek-moe-16b-base"]
+	path = upstream/huggingface/models/deepseek-moe-16b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-moe-16b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-moe-16b-chat"]
+	path = upstream/huggingface/models/deepseek-moe-16b-chat
+	url = https://huggingface.co/deepseek-ai/deepseek-moe-16b-chat
+	update = none
+[submodule "upstream/huggingface/models/deepseek-vl-1.3b-base"]
+	path = upstream/huggingface/models/deepseek-vl-1.3b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-vl-1.3b-chat"]
+	path = upstream/huggingface/models/deepseek-vl-1.3b-chat
+	url = https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat
+	update = none
+[submodule "upstream/huggingface/models/deepseek-vl-7b-base"]
+	path = upstream/huggingface/models/deepseek-vl-7b-base
+	url = https://huggingface.co/deepseek-ai/deepseek-vl-7b-base
+	update = none
+[submodule "upstream/huggingface/models/deepseek-vl-7b-chat"]
+	path = upstream/huggingface/models/deepseek-vl-7b-chat
+	url = https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat
+	update = none
+[submodule "upstream/huggingface/models/deepseek-vl2"]
+	path = upstream/huggingface/models/deepseek-vl2
+	url = https://huggingface.co/deepseek-ai/deepseek-vl2
+	update = none
+[submodule "upstream/huggingface/models/deepseek-vl2-small"]
+	path = upstream/huggingface/models/deepseek-vl2-small
+	url = https://huggingface.co/deepseek-ai/deepseek-vl2-small
+	update = none
+[submodule "upstream/huggingface/models/deepseek-vl2-tiny"]
+	path = upstream/huggingface/models/deepseek-vl2-tiny
+	url = https://huggingface.co/deepseek-ai/deepseek-vl2-tiny
+	update = none
+[submodule "upstream/huggingface/models/dflash_gemma4_12b_block7"]
+	path = upstream/huggingface/models/dflash_gemma4_12b_block7
+	url = https://huggingface.co/deepseek-ai/dflash_gemma4_12b_block7
+	update = none
+[submodule "upstream/huggingface/models/dflash_qwen3_14b_block7"]
+	path = upstream/huggingface/models/dflash_qwen3_14b_block7
+	url = https://huggingface.co/deepseek-ai/dflash_qwen3_14b_block7
+	update = none
+[submodule "upstream/huggingface/models/dflash_qwen3_4b_block7"]
+	path = upstream/huggingface/models/dflash_qwen3_4b_block7
+	url = https://huggingface.co/deepseek-ai/dflash_qwen3_4b_block7
+	update = none
+[submodule "upstream/huggingface/models/dflash_qwen3_8b_block7"]
+	path = upstream/huggingface/models/dflash_qwen3_8b_block7
+	url = https://huggingface.co/deepseek-ai/dflash_qwen3_8b_block7
+	update = none
+[submodule "upstream/huggingface/models/dspark_gemma4_12b_block7"]
+	path = upstream/huggingface/models/dspark_gemma4_12b_block7
+	url = https://huggingface.co/deepseek-ai/dspark_gemma4_12b_block7
+	update = none
+[submodule "upstream/huggingface/models/dspark_qwen3_14b_block7"]
+	path = upstream/huggingface/models/dspark_qwen3_14b_block7
+	url = https://huggingface.co/deepseek-ai/dspark_qwen3_14b_block7
+	update = none
+[submodule "upstream/huggingface/models/dspark_qwen3_4b_block7"]
+	path = upstream/huggingface/models/dspark_qwen3_4b_block7
+	url = https://huggingface.co/deepseek-ai/dspark_qwen3_4b_block7
+	update = none
+[submodule "upstream/huggingface/models/dspark_qwen3_8b_block7"]
+	path = upstream/huggingface/models/dspark_qwen3_8b_block7
+	url = https://huggingface.co/deepseek-ai/dspark_qwen3_8b_block7
+	update = none
+[submodule "upstream/huggingface/models/eagle3_gemma4_12b_ttt7"]
+	path = upstream/huggingface/models/eagle3_gemma4_12b_ttt7
+	url = https://huggingface.co/deepseek-ai/eagle3_gemma4_12b_ttt7
+	update = none
+[submodule "upstream/huggingface/models/eagle3_qwen3_14b_ttt7"]
+	path = upstream/huggingface/models/eagle3_qwen3_14b_ttt7
+	url = https://huggingface.co/deepseek-ai/eagle3_qwen3_14b_ttt7
+	update = none
+[submodule "upstream/huggingface/models/eagle3_qwen3_4b_ttt7"]
+	path = upstream/huggingface/models/eagle3_qwen3_4b_ttt7
+	url = https://huggingface.co/deepseek-ai/eagle3_qwen3_4b_ttt7
+	update = none
+[submodule "upstream/huggingface/models/eagle3_qwen3_8b_ttt7"]
+	path = upstream/huggingface/models/eagle3_qwen3_8b_ttt7
+	url = https://huggingface.co/deepseek-ai/eagle3_qwen3_8b_ttt7
+	update = none
+[submodule "upstream/huggingface/spaces/Janus-1.3B"]
+	path = upstream/huggingface/spaces/Janus-1.3B
+	url = https://huggingface.co/spaces/deepseek-ai/Janus-1.3B
+	update = none
+[submodule "upstream/huggingface/spaces/Janus-Pro-7B"]
+	path = upstream/huggingface/spaces/Janus-Pro-7B
+	url = https://huggingface.co/spaces/deepseek-ai/Janus-Pro-7B
+	update = none
+[submodule "upstream/huggingface/spaces/JanusFlow-1.3B"]
+	path = upstream/huggingface/spaces/JanusFlow-1.3B
+	url = https://huggingface.co/spaces/deepseek-ai/JanusFlow-1.3B
+	update = none
+[submodule "upstream/huggingface/spaces/deepseek-coder-33b-instruct"]
+	path = upstream/huggingface/spaces/deepseek-coder-33b-instruct
+	url = https://huggingface.co/spaces/deepseek-ai/deepseek-coder-33b-instruct
+	update = none
+[submodule "upstream/huggingface/spaces/deepseek-vl2-small"]
+	path = upstream/huggingface/spaces/deepseek-vl2-small
+	url = https://huggingface.co/spaces/deepseek-ai/deepseek-vl2-small
+	update = none

@@ -1,5 +1,6 @@
 import argparse, json, sys, time
 from pathlib import Path
+from .catalog import Catalog
 from .core import Backend, Registry, Request, Router, HttpAdapter, RouteError
 from .jobs import JobStore, Conflict
 from .worker import Worker
@@ -99,9 +100,25 @@ def main():
     vision.add_argument('--max-tokens',type=int,default=256)
     vision.add_argument('--allow-remote',action='store_true')
     vision.add_argument('prompt')
+    catalog=subs.add_parser('catalog')
+    catalog.add_argument('--github',type=Path,default=Path('inventory.json'))
+    catalog.add_argument('--hub',type=Path,default=Path('hf-inventory.json'))
+    catalog.add_argument('--kind',choices=['github','models','datasets','spaces'])
+    catalog.add_argument('--query')
+    catalog.add_argument('--resolve')
     args=p.parse_args()
     try:
-        if args.command=='inventory':
+        if args.command=='catalog':
+            c=Catalog.load(args.github,args.hub)
+            if args.resolve:
+                if not args.kind: raise ValueError('Resolve requires --kind')
+                result=c.resolve(args.kind,args.resolve)
+            elif args.query is not None or args.kind:
+                result=c.search(args.query or '',kind=args.kind)
+            else:
+                result=c.counts()
+            print(json.dumps(result,indent=2))
+        elif args.command=='inventory':
             print(json.dumps(Registry.load(args.file).rows,indent=2))
         elif args.command=='vision':
             if not 1<=len(args.image)<=4:
