@@ -9,7 +9,7 @@ class Worker:
         self.executor = executor
 
     def run_once(self, tenant, worker):
-        job = self.store.claim(tenant,worker,now=self.clock(),lease_seconds=self.lease_seconds)
+        job = self.store.claim(tenant,worker,now=self.clock(),lease_seconds=self.lease_seconds,exclude_vision=True)
         if job is None:
             return None
         try:

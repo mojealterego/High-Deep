@@ -82,3 +82,14 @@ runtime was unavailable. Accelerator kernel execution, 3FS/smallpond,
 HA consensus, physical multi-host TLS deployment and actual model quality
 remain OPEN. This is a verified control-plane integration, not proof of
 complete native integration of 160 repositories.
+
+## Durable multimodal pipeline
+Implemented: tenant-scoped immutable image BLOBs, SHA-256 read verification,
+quota and deduplication, vision job submissions, image-reference DAG nodes,
+local-only admission, per-capability token limits, bounded reconciliation
+with durable ordering, and mixed vision-to-text workflow execution with
+optional catalog-bound specialist dispatch.
+Verification: 117 core tests including actual local HTTP and subprocess
+vision-to-text integration. Remote artifact transport, encrypted storage,
+retention/GC, continuous scheduler, real model inference and native
+accelerator execution remain OPEN.

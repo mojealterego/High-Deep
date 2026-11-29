@@ -77,12 +77,12 @@ class JobStore:
             if result[field] is not None:
                 result[field]=json.loads(result[field])
         return result
-    def claim(self,tenant,worker,*,now,lease_seconds,capabilities=None,max_tokens=None,max_active=None):
+    def claim(self,tenant,worker,*,now,lease_seconds,capabilities=None,max_tokens=None,max_active=None,exclude_vision=False,capability_limits=None):
         _label(tenant); _label(worker); _time(now)
         if not isinstance(lease_seconds,(int,float)) or not math.isfinite(lease_seconds) or not 1 <= lease_seconds <= 3600:
             raise ValueError('Invalid lease duration')
         if capabilities is not None:
-            if not isinstance(capabilities,(set,frozenset)) or not capabilities or not capabilities <= {'chat','code','math','reasoning'}:
+            if not isinstance(capabilities,(set,frozenset)) or not capabilities or not capabilities <= {'chat','code','math','reasoning','vision'}:
                 raise ValueError('Invalid claim capabilities')
             if type(max_tokens) is not int or not 1<=max_tokens<=131072:
                 raise ValueError('Invalid claim token limit')
@@ -90,6 +90,9 @@ class JobStore:
             raise ValueError('Token limit requires capabilities')
         if max_active is not None and (type(max_active) is not int or not 1<=max_active<=64):
             raise ValueError('Invalid active lease limit')
+        if capability_limits is not None:
+            if capabilities is not None or max_tokens is not None or not isinstance(capability_limits,dict) or not capability_limits or not set(capability_limits)<={'chat','code','math','reasoning','vision'} or any(type(v) is not int or not 1<=v<=131072 for v in capability_limits.values()):
+                raise ValueError('Invalid capability limits')
         with self._tx() as db:
             db.execute("""UPDATE jobs SET state=CASE WHEN attempts>=max_attempts THEN 'failed' ELSE 'queued' END,
                          available=?,lease=NULL,expires=NULL,worker=NULL
@@ -102,6 +105,11 @@ class JobStore:
                 caps=sorted(capabilities)
                 query+=" AND json_extract(payload,'$.capability') IN ("+','.join('?' for _ in caps)+") AND json_type(payload,'$.max_tokens')='integer' AND json_extract(payload,'$.max_tokens') BETWEEN 1 AND ?"
                 params.extend(caps+[max_tokens])
+            if exclude_vision:
+                query+=" AND COALESCE(json_extract(payload,'$.capability'),'')!='vision'"
+            if capability_limits is not None:
+                query+=" AND json_type(payload,'$.max_tokens')='integer' AND ("+" OR ".join("(json_extract(payload,'$.capability')=? AND json_extract(payload,'$.max_tokens') BETWEEN 1 AND ?)" for _ in capability_limits)+")"
+                for cap,limit in sorted(capability_limits.items()): params.extend([cap,limit])
             row=db.execute(query+" ORDER BY created,id LIMIT 1",params).fetchone()
             if row is None:
                 return None

@@ -1,6 +1,7 @@
 import argparse, json, sys, time, ssl
 from pathlib import Path
 from .catalog import Catalog
+from .pipeline import ArtifactStore, PipelineWorker, reconcile
 from .fabric import Coordinator, RemoteWorker, make_server, load_nodes, load_dispatcher, probe_accelerators, smoke_kernel
 from .native import NativeCodec, NativeAdapter, Binding, ResourceBudget, load_footprint, MODEL, REVISION
 from .core import Backend, Registry, Request, Router, HttpAdapter, RouteError
@@ -156,9 +157,47 @@ def main():
             cmd.add_argument('--node',required=True)
             cmd.add_argument('--coordinator',required=True)
             cmd.add_argument('--max-jobs',type=int,default=100)
+    for name in ('artifact-put','vision-submit','pipeline-drain','flow-reconcile'):
+        cmd=subs.add_parser(name)
+        cmd.add_argument('--db',type=Path,required=True)
+        cmd.add_argument('--tenant',required=True)
+        if name=='artifact-put':
+            cmd.add_argument('image',type=Path)
+        elif name=='vision-submit':
+            cmd.add_argument('--key',required=True)
+            cmd.add_argument('--artifact',action='append',required=True)
+            cmd.add_argument('--max-tokens',type=int,default=256)
+            cmd.add_argument('prompt')
+        elif name=='pipeline-drain':
+            cmd.add_argument('--config',type=Path,required=True)
+            cmd.add_argument('--specialists',type=Path)
+            cmd.add_argument('--worker',required=True)
+            cmd.add_argument('--max-jobs',type=int,default=100)
     args=p.parse_args()
     try:
-        if args.command=='accelerators':
+        if args.command=='artifact-put':
+            print(ArtifactStore(JobStore(args.db)).put(args.tenant,ImageInput.from_file(args.image)))
+        elif args.command=='vision-submit':
+            print(ArtifactStore(JobStore(args.db)).submit(args.tenant,args.key,args.prompt,args.max_tokens,args.artifact,now=time.time()))
+        elif args.command=='flow-reconcile':
+            print(json.dumps(reconcile(WorkflowEngine(JobStore(args.db)),args.tenant,now=time.time()),indent=2))
+        elif args.command=='pipeline-drain':
+            if not 1<=args.max_jobs<=10000: raise ValueError('Invalid batch size')
+            store=JobStore(args.db)
+            engine=WorkflowEngine(store)
+            dispatch=None
+            if args.specialists:
+                dispatch=load_dispatcher(args.specialists,Catalog.load(Path('inventory.json'),Path('hf-inventory.json')))
+            worker=PipelineWorker(store,load_router(args.config).backends,text_dispatcher=dispatch)
+            count=0
+            reconcile(engine,args.tenant,now=time.time())
+            while count<args.max_jobs:
+                job=worker.run_once(args.tenant,args.worker)
+                if job is None: break
+                count+=1
+                reconcile(engine,args.tenant,now=time.time())
+            print(json.dumps({'processed':count,'capability_limits':worker.limits}))
+        elif args.command=='accelerators':
             report=probe_accelerators()
             if args.smoke:
                 report[args.smoke]['smoke']=smoke_kernel(args.smoke)

@@ -286,3 +286,38 @@ state are process-local. Socket timeouts are idle timeouts, not total request
 deadlines. Production TLS deployment, physical multi-host testing, GPU/NPU
 kernels, native upstream acceleration and untrusted-tenant isolation remain
 separate acceptance gates.
+
+## Durable local multimodal pipelines
+
+Image artifacts are immutable SQLite BLOBs scoped to a tenant and named by
+SHA-256. Repeated insertion of identical bytes is deduplicated. The default
+quota is 64 MiB per tenant; individual image and combined request limits
+remain 4 MiB and 8 MiB. Image bytes are checked against the digest on reads.
+Jobs and workflow definitions contain references, not base64 data.
+
+```sh
+IMAGE=$(python3 -m highdeep artifact-put --db jobs.db --tenant local photo.png)
+python3 -m highdeep vision-submit --db jobs.db --tenant local --key image-1 --artifact "$IMAGE" "Describe the image"
+python3 -m highdeep pipeline-drain --db jobs.db --tenant local --worker local-mm --config backends.json
+python3 -m highdeep flow-reconcile --db jobs.db --tenant local
+```
+
+A workflow node with capability vision must include an artifacts array of
+one to four existing image digests belonging to the same tenant. Its text
+output can feed dependent text steps, including verification gates. Use
+flow-submit and then pipeline-drain with the existing backend configuration.
+Optionally add --specialists with a catalog-bound text specialist profile.
+The local pipeline reconciles before execution and after each job. It admits
+jobs according to their exact capability and output-token limits, and leaves
+unsupported jobs queued. Each reconciliation covers up to 128 active workflows,
+prioritizing those least recently reconciled. Repeat bounded drains when
+necessary; this command is not a continuously running daemon.
+
+Vision is deliberately local-only in this durable path. Remote workers and
+legacy text workers do not claim vision jobs. A separate explicitly authorized
+text worker could process text derived from an image; keep confidential
+workflows in dedicated local tenant queues. Do not expose SQLite or the local
+model server to untrusted users. Artifacts are not encrypted, automatically
+expired or securely erased; this release does not implement artifact garbage
+collection or remote image transfer. No OCR accuracy or model quality claims
+are made from the local protocol fixture tests.
