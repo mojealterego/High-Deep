@@ -1,6 +1,7 @@
-import argparse, json, sys, time
+import argparse, json, sys, time, ssl
 from pathlib import Path
 from .catalog import Catalog
+from .fabric import Coordinator, RemoteWorker, make_server, load_nodes, load_dispatcher, probe_accelerators, smoke_kernel
 from .native import NativeCodec, NativeAdapter, Binding, ResourceBudget, load_footprint, MODEL, REVISION
 from .core import Backend, Registry, Request, Router, HttpAdapter, RouteError
 from .jobs import JobStore, Conflict
@@ -130,9 +131,68 @@ def main():
     plan.add_argument('--reserved-bytes',type=int,default=0)
     plan.add_argument('--overhead-bytes',type=int,default=0)
     plan.add_argument('model_id')
+    probe=subs.add_parser('accelerators')
+    probe.add_argument('--smoke',choices=['cpu','cuda','ascend'])
+    serve=subs.add_parser('fabric-serve')
+    serve.add_argument('--db',type=Path,required=True)
+    serve.add_argument('--nodes',type=Path,required=True)
+    serve.add_argument('--host',default='127.0.0.1')
+    serve.add_argument('--port',type=int,default=8095)
+    serve.add_argument('--cert',type=Path)
+    serve.add_argument('--key',type=Path)
+    for name in ('specialist-run','fabric-work'):
+        cmd=subs.add_parser(name)
+        cmd.add_argument('--specialists',type=Path,required=True)
+        cmd.add_argument('--github',type=Path,default=Path('inventory.json'))
+        cmd.add_argument('--hub',type=Path,default=Path('hf-inventory.json'))
+        cmd.add_argument('--source',type=Path,default=Path('vendor/hf/DeepSeek-V4.1-Flash-1017'))
+        cmd.add_argument('--allow-remote',action='store_true')
+        if name=='specialist-run':
+            cmd.add_argument('--capability',choices=['chat','code','math','reasoning'],default='chat')
+            cmd.add_argument('--max-tokens',type=int,default=256)
+            cmd.add_argument('prompt')
+        else:
+            cmd.add_argument('--nodes',type=Path,required=True)
+            cmd.add_argument('--node',required=True)
+            cmd.add_argument('--coordinator',required=True)
+            cmd.add_argument('--max-jobs',type=int,default=100)
     args=p.parse_args()
     try:
-        if args.command=='model-plan':
+        if args.command=='accelerators':
+            report=probe_accelerators()
+            if args.smoke:
+                report[args.smoke]['smoke']=smoke_kernel(args.smoke)
+                report[args.smoke]['kernel_verified']=report[args.smoke]['smoke']['verified']
+            print(json.dumps(report,indent=2))
+        elif args.command=='fabric-serve':
+            if not 1<=args.port<=65535 or bool(args.cert)!=bool(args.key):
+                raise ValueError('Invalid server port or TLS certificate pair')
+            context=None
+            if args.cert:
+                context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+                context.minimum_version=ssl.TLSVersion.TLSv1_2
+                context.load_cert_chain(args.cert,args.key)
+            coordinator=Coordinator(JobStore(args.db),load_nodes(args.nodes))
+            with make_server(args.host,args.port,coordinator,tls_context=context) as server:
+                try: server.serve_forever()
+                except KeyboardInterrupt: pass
+        elif args.command in ('specialist-run','fabric-work'):
+            catalog=Catalog.load(args.github,args.hub)
+            dispatch=load_dispatcher(args.specialists,catalog,source=args.source,allow_remote=args.allow_remote)
+            if args.command=='specialist-run':
+                backend,content=dispatch.execute(Request(args.capability,args.prompt,args.max_tokens))
+                print(json.dumps({'backend':backend,'content':content}))
+            else:
+                if not 1<=args.max_jobs<=10000:
+                    raise ValueError('Invalid batch size')
+                node=next((n for n in load_nodes(args.nodes,selected=args.node) if n.name==args.node),None)
+                if node is None: raise ValueError('Unknown node')
+                worker=RemoteWorker(args.coordinator,node,dispatch)
+                count=0
+                while count<args.max_jobs and worker.run_once() is not None:
+                    count+=1
+                print(json.dumps({'processed':count,'backends':dispatch.metrics()},indent=2))
+        elif args.command=='model-plan':
             catalog=Catalog.load(args.github,args.hub)
             row=load_footprint(args.footprints,catalog,args.model_id)
             budget=ResourceBudget(args.total_bytes,args.reserved_bytes,args.overhead_bytes)

@@ -234,3 +234,55 @@ This is a storage/payload comparison, NOT a proof of runtime RAM/VRAM
 fit. KV cache, activations, allocator overhead, quantization, offloading
 and platform support must be measured separately. No model weights or
 paid inference requests were downloaded or invoked.
+
+## Distributed specialist fabric
+
+The coordinator owns the SQLite database. Remote workers authenticate with a
+node-specific bearer secret loaded from an environment variable. Node
+configuration fixes tenant, capabilities and maximum requested generation
+tokens. The queue atomically selects eligible jobs, allows one active lease
+per node, and fences completion by tenant, worker, lease and expiry. Worker
+requests and results are bounded; no remote shell or arbitrary tool execution
+is exposed.
+
+```sh
+# Generate a random secret once and securely share it with the authorized node.
+export HIGHDEEP_PHONE_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+python3 -m highdeep fabric-serve --db jobs.db --nodes examples/fabric-nodes.json
+```
+
+In a separate terminal with the same authorized node secret, after starting a
+compatible local model server and checking its actual model name:
+
+```sh
+python3 -m highdeep submit --db jobs.db --tenant local --key example --max-tokens 128 "Explain MoE"
+python3 -m highdeep fabric-work --nodes examples/fabric-nodes.json --node phone --coordinator http://127.0.0.1:8095 --specialists examples/specialists.json
+python3 -m highdeep specialist-run --specialists examples/specialists.json --capability reasoning "Explain MoE"
+python3 -m highdeep accelerators --smoke cpu
+```
+
+Use an operator-managed trusted TLS certificate and key with fabric-serve
+for a non-loopback bind; the worker verifies server certificates using the
+system trust store. Restrict the coordinator to trusted networks. Worker
+credentials are scoped per node and should be independently generated.
+The specialist dispatcher validates pinned Hub model revisions, uses adaptive
+routing across admitted text backends and selects either the chat protocol
+or the verified Flash 1017 native raw adapter. Remote inference is opt-in.
+Model revision metadata is not attestation of the model served by a backend.
+Vision remains on its separate privacy-gated command.
+
+Local CUDA and Ascend backends require successful device utility discovery.
+The optional accelerator smoke command executes a real 2x2 tensor
+multiplication through installed PyTorch (and torch_npu for Ascend) in a
+bounded subprocess. Utility detection is not kernel proof. No runtime
+dependencies are automatically installed. Neither smoke nor discovery
+benchmarks DeepGEMM, FlashMLA, DeepEP or an actual model.
+
+The coordinator is single-leader and durable on one host, not a consensus
+cluster; independent worker processes can connect via HTTPS. The tests use
+loopback HTTP and local protocol fixtures. Lost or expired leases can cause
+re-execution; exactly-once inference is not guaranteed. Circuit and hardware
+state are process-local. Socket timeouts are idle timeouts, not total request
+deadlines. Production TLS deployment, physical multi-host testing, GPU/NPU
+kernels, native upstream acceleration and untrusted-tenant isolation remain
+separate acceptance gates.

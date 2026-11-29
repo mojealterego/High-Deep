@@ -77,28 +77,45 @@ class JobStore:
             if result[field] is not None:
                 result[field]=json.loads(result[field])
         return result
-    def claim(self,tenant,worker,*,now,lease_seconds):
+    def claim(self,tenant,worker,*,now,lease_seconds,capabilities=None,max_tokens=None,max_active=None):
         _label(tenant); _label(worker); _time(now)
         if not isinstance(lease_seconds,(int,float)) or not math.isfinite(lease_seconds) or not 1 <= lease_seconds <= 3600:
             raise ValueError('Invalid lease duration')
+        if capabilities is not None:
+            if not isinstance(capabilities,(set,frozenset)) or not capabilities or not capabilities <= {'chat','code','math','reasoning'}:
+                raise ValueError('Invalid claim capabilities')
+            if type(max_tokens) is not int or not 1<=max_tokens<=131072:
+                raise ValueError('Invalid claim token limit')
+        elif max_tokens is not None:
+            raise ValueError('Token limit requires capabilities')
+        if max_active is not None and (type(max_active) is not int or not 1<=max_active<=64):
+            raise ValueError('Invalid active lease limit')
         with self._tx() as db:
             db.execute("""UPDATE jobs SET state=CASE WHEN attempts>=max_attempts THEN 'failed' ELSE 'queued' END,
                          available=?,lease=NULL,expires=NULL,worker=NULL
                          WHERE tenant=? AND state='running' AND expires<=?""",(now,tenant,now))
-            row=db.execute("SELECT id FROM jobs WHERE tenant=? AND state='queued' AND available<=? AND attempts<max_attempts ORDER BY created,id LIMIT 1",(tenant,now)).fetchone()
+            if max_active is not None and db.execute("SELECT count(*) FROM jobs WHERE tenant=? AND worker=? AND state='running'",(tenant,worker)).fetchone()[0]>=max_active:
+                return None
+            query="SELECT id FROM jobs WHERE tenant=? AND state='queued' AND available<=? AND attempts<max_attempts"
+            params=[tenant,now]
+            if capabilities is not None:
+                caps=sorted(capabilities)
+                query+=" AND json_extract(payload,'$.capability') IN ("+','.join('?' for _ in caps)+") AND json_type(payload,'$.max_tokens')='integer' AND json_extract(payload,'$.max_tokens') BETWEEN 1 AND ?"
+                params.extend(caps+[max_tokens])
+            row=db.execute(query+" ORDER BY created,id LIMIT 1",params).fetchone()
             if row is None:
                 return None
             lease=uuid.uuid4().hex
             db.execute("UPDATE jobs SET state='running',lease=?,expires=?,worker=?,attempts=attempts+1 WHERE tenant=? AND id=?",(lease,now+lease_seconds,worker,tenant,row['id']))
             return self._decode(db.execute('SELECT * FROM jobs WHERE tenant=? AND id=?',(tenant,row['id'])).fetchone())
-    def complete(self,tenant,job,lease,result,*,now):
-        self._finish(tenant,job,lease,'succeeded',_json(result),now)
-    def fail(self,tenant,job,lease,*,now):
-        self._finish(tenant,job,lease,'failed',None,now)
-    def _finish(self,tenant,job,lease,state,result,now):
+    def complete(self,tenant,job,lease,result,*,now,worker=None):
+        self._finish(tenant,job,lease,'succeeded',_json(result),now,worker)
+    def fail(self,tenant,job,lease,*,now,worker=None):
+        self._finish(tenant,job,lease,'failed',None,now,worker)
+    def _finish(self,tenant,job,lease,state,result,now,worker=None):
         _label(tenant); _label(job); _label(lease); _time(now)
         with self._tx() as db:
             updated=db.execute("""UPDATE jobs SET state=?,result=?,lease=NULL,expires=NULL,worker=NULL
-                WHERE tenant=? AND id=? AND state='running' AND lease=? AND expires>?""",(state,result,tenant,job,lease,now))
+                WHERE tenant=? AND id=? AND state='running' AND lease=? AND expires>? AND (? IS NULL OR worker=?)""",(state,result,tenant,job,lease,now,worker,worker))
             if updated.rowcount != 1:
                 raise Conflict('Lease expired, superseded or unknown job')

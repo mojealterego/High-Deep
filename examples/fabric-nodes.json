@@ -1,0 +1,13 @@
+[
+  {
+    "name": "phone",
+    "tenant": "local",
+    "token_env": "HIGHDEEP_PHONE_TOKEN",
+    "capabilities": [
+      "chat",
+      "reasoning",
+      "math"
+    ],
+    "max_tokens": 1024
+  }
+]

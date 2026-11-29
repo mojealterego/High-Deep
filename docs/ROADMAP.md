@@ -70,3 +70,15 @@ weights, datasets, native runtimes and full license review remain OPEN.
   (pytest unavailable). Native GPU inference, actual loaded model identity
   attestation, runtime memory measurements and multi-backend native
   dispatch remain OPEN.
+
+## Distributed execution, accelerator admission and specialist dispatch
+Implemented: authenticated coordinator/worker protocol, capability-aware
+atomic claims, per-node capacity, fenced completion, TLS-required external
+binds, bounded HTTP handling, separate-process worker integration, catalog-
+bound specialist profiles, adaptive dispatch over chat/native text adapters,
+CPU/CUDA/Ascend discovery and optional real tensor smoke command.
+Local CUDA and Ascend discovery found no devices; the optional PyTorch
+runtime was unavailable. Accelerator kernel execution, 3FS/smallpond,
+HA consensus, physical multi-host TLS deployment and actual model quality
+remain OPEN. This is a verified control-plane integration, not proof of
+complete native integration of 160 repositories.
