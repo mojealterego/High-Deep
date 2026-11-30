@@ -93,3 +93,16 @@ Verification: 117 core tests including actual local HTTP and subprocess
 vision-to-text integration. Remote artifact transport, encrypted storage,
 retention/GC, continuous scheduler, real model inference and native
 accelerator execution remain OPEN.
+
+## G03 — sequential supply-chain remediation, 2026-11-30
+Audited all 160 pinned source trees; 965 selected files verified against Git
+blob hashes, 34 nested Gitlinks recorded, 9 lockfiles inspected. Static OSV
+scan of 3,182 exact package versions returned matches for 109 versions
+(564 unique advisory IDs). 102 repositories have recognized root license
+text; 58 lack recognized root text. 217 dependency declarations in the
+supported parsers remain unresolved. Source and exact-version CycloneDX
+inventories, raw advisory IDs, file evidence and tested static parsers are
+in docs/supply-chain and highdeep/supplychain.py. Core static imports are
+stdlib-only; optional/native dependencies are not resolved. G03 remains OPEN
+pending per-target lock/graph resolution, license and advisory disposition.
+No subsequent roadmap gate was implemented in this change.

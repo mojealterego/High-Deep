@@ -321,3 +321,11 @@ model server to untrusted users. Artifacts are not encrypted, automatically
 expired or securely erased; this release does not implement artifact garbage
 collection or remote image transfer. No OCR accuracy or model quality claims
 are made from the local protocol fixture tests.
+
+## Supply-chain audit
+
+The sequential G03 evidence is in [docs/supply-chain](docs/supply-chain/README.md).
+The audit distinguishes pinned source inventory, exact version advisory
+matches, and unresolved deployment dependencies. Advisory matches must be
+triaged before activating optional upstream runtimes. No installed runtime
+or full dependency resolution is implied by the static SBOM.
