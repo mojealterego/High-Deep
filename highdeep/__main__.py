@@ -1,6 +1,7 @@
 import argparse, json, sys, time, ssl
 from pathlib import Path
 from .catalog import Catalog
+from .admission import Admission
 from .pipeline import ArtifactStore, PipelineWorker, reconcile
 from .fabric import Coordinator, RemoteWorker, make_server, load_nodes, load_dispatcher, probe_accelerators, smoke_kernel
 from .native import NativeCodec, NativeAdapter, Binding, ResourceBudget, load_footprint, MODEL, REVISION
@@ -173,9 +174,25 @@ def main():
             cmd.add_argument('--specialists',type=Path)
             cmd.add_argument('--worker',required=True)
             cmd.add_argument('--max-jobs',type=int,default=100)
+    screen=subs.add_parser('supply-check')
+    screen.add_argument('--evidence',type=Path,default=Path('docs/supply-chain'))
+    screen.add_argument('--pins',type=Path,required=True)
+    source=subs.add_parser('source-policy')
+    source.add_argument('--evidence',type=Path,default=Path('docs/supply-chain'))
+    source.add_argument('--kind',choices=['github','models','datasets','spaces'],required=True)
+    source.add_argument('--id',required=True)
+    source.add_argument('--revision',required=True)
     args=p.parse_args()
     try:
-        if args.command=='artifact-put':
+        if args.command=='supply-check':
+            if args.pins.stat().st_size>2*1024*1024:
+                raise ValueError('Proposed pins exceed input limit')
+            report=Admission.load(args.evidence).check_pins(json.loads(args.pins.read_bytes()))
+            print(json.dumps(report,indent=2))
+            return 0 if report['passed'] else 2
+        elif args.command=='source-policy':
+            print(json.dumps(Admission.load(args.evidence).source_status(args.kind,args.id,args.revision),indent=2))
+        elif args.command=='artifact-put':
             print(ArtifactStore(JobStore(args.db)).put(args.tenant,ImageInput.from_file(args.image)))
         elif args.command=='vision-submit':
             print(ArtifactStore(JobStore(args.db)).submit(args.tenant,args.key,args.prompt,args.max_tokens,args.artifact,now=time.time()))

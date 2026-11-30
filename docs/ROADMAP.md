@@ -106,3 +106,18 @@ in docs/supply-chain and highdeep/supplychain.py. Core static imports are
 stdlib-only; optional/native dependencies are not resolved. G03 remains OPEN
 pending per-target lock/graph resolution, license and advisory disposition.
 No subsequent roadmap gate was implemented in this change.
+
+### G03 remediation: admission and nested provenance
+
+Added explicit reference-only disposition for all 160 source identities,
+classified license evidence (102 root signatures, 27 card-only declarations,
+31 unresolved), and disabled automatic submodule updates by default.
+Mapped 32/34 first-level nested Gitlinks and inspected 30 distinct pinned
+root trees; 17 recognized root license signatures. Two missing URLs remain
+unresolved. Added integrity-checked, freshness-bounded exact-package
+advisory screening with fail-closed unknown and affected versions.
+All 109 previously matched package versions remain denied by the screening
+command; no claim that upstream vulnerabilities have been patched.
+G03 stays OPEN: resolve complete per-target dependency graphs and native
+dependency locks, deeper Gitlinks, license ambiguities, advisory disposition
+and enforce approved runtime activation. No subsequent gate was implemented.

@@ -329,3 +329,8 @@ The audit distinguishes pinned source inventory, exact version advisory
 matches, and unresolved deployment dependencies. Advisory matches must be
 triaged before activating optional upstream runtimes. No installed runtime
 or full dependency resolution is implied by the static SBOM.
+
+All optional upstream submodules now default to reference-only checkout
+(`update=none`). See [G03 remediation](docs/supply-chain/README.md#g03-remediation--reference-only-and-admission-checks)
+for exact-pin screening with `supply-check` and provenance inspection with
+`source-policy`. These are explicit preflight checks, not runtime sandboxing.

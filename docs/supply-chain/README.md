@@ -52,3 +52,37 @@ projects or install affected packages. G03 remains OPEN: resolve per-target
 dependency graphs and locks, review license gaps, audit nested Gitlinks and
 native dependencies, and remediate or document the disposition of findings
 before release. This is not an external-audit dependency or a skipped test.
+
+## G03 remediation — reference-only and admission checks
+
+All 160 catalog identities now have explicit source dispositions:
+102 recognized root license signatures, 27 model-card declarations without
+recognized root license text, and 31 unresolved. Card declarations are not
+a substitute for license text or redistribution permission. The registry
+does not authorize execution of optional upstream repositories.
+
+Of 34 first-level nested Gitlinks, 32 have a matching explicit GitHub URL;
+30 distinct repository/revision pairs were inspected. Root license evidence
+was obtained for those targets; 17 have a recognized root text signature.
+Two DreamCraft3D Gitlinks lack a corresponding URL in the pinned .gitmodules
+evidence. Deeper nested paths and native dependency graphs remain unresolved.
+
+All 160 top-level submodules default to update=none. This prevents default
+automatic checkout, not deliberate manual checkout or execution. The
+reviewed vendored codec remains unchanged.
+
+The operator can screen a proposed JSON array of exact package objects
+(ecosystem, name, version) using:
+
+```sh
+python3 -m highdeep supply-check --pins proposed-pins.json
+python3 -m highdeep source-policy --kind models --id deepseek-ai/DeepSeek-V4.1-Flash-1017 --revision 08c8657f02291e11b6f6b63e0e16014f8e748518
+```
+
+The check returns exit 2 for an advisory match, unscanned/unknown version or
+scan older than seven days (or in the future); exit 0 means no advisory
+match in the recorded snapshot, not permission to deploy. Invalid inputs
+or evidence errors fail separately. Evidence digests protect against
+accidental changes relative to the trusted repository manifest, not a
+privileged attacker who can rewrite the manifest itself. This is an
+explicit preflight command, not an OS sandbox or automatic package installer.
